@@ -1,0 +1,17 @@
+// Video bawaan. "scene" menunjuk ke animasi di scenes.js, "dur" dalam detik.
+// "bab" (opsional) berisi [detik mulai, judul]; bab pertama harus mulai di 0.
+const KATEGORI = ['Santai', 'Sains', 'Alam', 'Kota', 'Belajar'];
+const VIDEO_DEMO = [
+  { id: 'hujan', scene: 'hujan', title: 'Hujan malam dari jendela lantai 12', ch: 'Jendela Kota', cat: 'Santai', dur: 540, views: 48200, date: '2026-12-20', desc: 'Lampu kota yang buram di balik hujan. Cocok dibiarkan menyala sambil bekerja.' },
+  { id: 'bandul', scene: 'bandul', title: 'Kenapa 15 bandul bisa menari bersama?', ch: 'Lab Sore', cat: 'Sains', dur: 120, views: 91300, date: '2026-12-18', desc: 'Setiap bandul berayun sedikit lebih cepat dari tetangganya. Setelah 60 detik, semuanya kembali sejajar.', bab: [[0, 'Semua sejajar'], [20, 'Tiga kelompok'], [30, 'Dua kelompok berlawanan'], [60, 'Sejajar lagi'], [90, 'Dua kelompok, putaran kedua']] },
+  { id: 'fajar', scene: 'fajar', title: 'Fajar di atas tujuh punggung bukit', ch: 'Peta Hijau', cat: 'Alam', dur: 180, views: 27400, date: '2026-12-15', desc: 'Satu matahari terbit utuh, dari langit gelap sampai terang.', bab: [[0, 'Sebelum terbit'], [75, 'Matahari muncul'], [150, 'Langit terang']] },
+  { id: 'urut', scene: 'urut', title: 'Bubble sort, satu langkah demi satu langkah', ch: 'Kode Pelan', cat: 'Belajar', dur: 90, views: 15800, date: '2026-12-12', desc: 'Batang yang menyala sedang dibandingkan. Yang lebih tinggi bergeser ke kanan sampai semuanya terurut.', bab: [[0, 'Angka terbesar ke ujung'], [9, 'Mengurutkan sisanya'], [77, 'Semua terurut']] },
+  { id: 'kereta', scene: 'kereta', title: 'Kereta terakhir melintasi kota', ch: 'Jendela Kota', cat: 'Kota', dur: 300, views: 33900, date: '2026-12-09', desc: 'Kereta malam lewat berulang kali di depan deretan gedung.' },
+  { id: 'napas', scene: 'napas', title: 'Latihan napas kotak 4-4-4-4', ch: 'Ruang Tenang', cat: 'Santai', dur: 160, views: 62100, date: '2026-12-07', desc: 'Tarik 4 detik, tahan 4 detik, buang 4 detik, tahan 4 detik. Ikuti titik yang bergerak.', bab: [[0, 'Putaran 1 sampai 3'], [48, 'Putaran 4 sampai 7'], [112, 'Putaran 8 sampai 10']] },
+  { id: 'orbit', scene: 'orbit', title: 'Planet dekat selalu lebih cepat', ch: 'Lab Sore', cat: 'Sains', dur: 240, views: 40700, date: '2026-12-03', desc: 'Hukum ketiga Kepler dalam satu gambar: makin jauh orbitnya, makin lama satu putaran.' },
+  { id: 'ombak', scene: 'ombak', title: 'Ombak senja tanpa jeda', ch: 'Peta Hijau', cat: 'Alam', dur: 480, views: 22600, date: '2026-11-28', desc: 'Lapisan ombak yang bergerak pelan di bawah matahari sore.' },
+  { id: 'fourier', scene: 'fourier', title: 'Membuat gelombang kotak dari lingkaran', ch: 'Kode Pelan', cat: 'Belajar', dur: 150, views: 54500, date: '2026-11-24', desc: 'Lima lingkaran berputar, dijumlahkan, lalu mendekati gelombang kotak. Itulah inti deret Fourier.' },
+  { id: 'api', scene: 'api', title: 'Api unggun di tepi hutan', ch: 'Ruang Tenang', cat: 'Santai', dur: 600, views: 71800, date: '2026-11-19', desc: 'Sepuluh menit api unggun dan langit berbintang.' },
+  { id: 'ikan', scene: 'ikan', title: 'Akuarium kecil di sudut meja', ch: 'Peta Hijau', cat: 'Alam', dur: 360, views: 18900, date: '2026-11-13', desc: 'Ikan, gelembung, dan rumput air.' },
+  { id: 'kopi', scene: 'kopi', title: 'Secangkir kopi sebelum kota bangun', ch: 'Jendela Kota', cat: 'Kota', dur: 60, views: 12300, date: '2026-11-08', desc: 'Satu menit uap kopi di pagi hari.' }
+];

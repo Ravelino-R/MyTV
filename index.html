@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyTube</title>
+<meta name="description" content="Tempat menonton, mencatat, dan menyimpan video.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+<header class="top">
+  <a class="logo" href="#/" aria-label="MyTube, beranda"><img src="logo.svg" alt="" width="40" height="40"><span>MyTube</span></a>
+  <form id="cari" role="search">
+    <input id="q" type="search" placeholder="Cari video atau kanal" aria-label="Cari video atau kanal" autocomplete="off">
+    <button>Cari</button>
+  </form>
+  <button class="ikon" data-act="tema" id="tema"></button>
+  <button class="solid" data-act="unggah">Unggah</button>
+  <div id="akun"></div>
+</header>
+<nav class="tabs" aria-label="Menu utama" id="tabs"></nav>
+<main id="isi" tabindex="-1"></main>
+<footer>MyTube adalah proyek demo. Kanal, jumlah tontonan, dan animasi bawaan hanyalah contoh. Semua datamu tersimpan di browser ini saja.</footer>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+  <form id="formUnggah">
+    <h2 id="dlgT">Unggah video</h2>
+    <p class="muted">Video disimpan di browser ini dan tidak dikirim ke mana pun.</p>
+    <label>File video<input type="file" name="file" accept="video/*" required></label>
+    <label>Judul<input name="title" maxlength="100" required></label>
+    <label>Kategori<select name="cat"></select></label>
+    <label>Deskripsi<textarea name="desc" rows="3" maxlength="1000"></textarea></label>
+    <p class="err" id="errUnggah" role="alert"></p>
+    <div class="row end"><button type="button" class="ghost" data-act="tutup">Batal</button><button class="solid" id="simpan">Simpan video</button></div>
+  </form>
+</dialog>
+<dialog id="dlgPl" aria-labelledby="dlgPlT">
+  <h2 id="dlgPlT">Simpan ke playlist</h2>
+  <p class="muted" id="plVideo"></p>
+  <div id="plPilih"></div>
+  <form id="fPlBaru"><label>Playlist baru<input name="nama" maxlength="60" placeholder="Nama playlist" required></label><button class="ghost">Buat dan simpan</button></form>
+  <div class="row end"><button class="solid" data-act="tutupPl">Selesai</button></div>
+</dialog>
+<dialog id="dlgAkun" aria-labelledby="dlgAkunT">
+  <form id="fMasuk">
+    <h2 id="dlgAkunT">Masuk</h2>
+    <p class="muted" id="pesanMasuk"></p>
+    <label>Nama pengguna<input name="user" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label>Nama kanal<input name="nama" maxlength="40" autocomplete="nickname"></label>
+    <label>Kata sandi<input type="password" name="sandi" required></label>
+    <p class="muted" id="infoDaftar">Akun ini hanya ada di browser ini dan kata sandinya tidak bisa dipulihkan. Jangan pakai kata sandi dari layanan lain.</p>
+    <p class="err" id="errMasuk" role="alert"></p>
+    <button class="solid" id="kirimMasuk">Masuk</button>
+    <div class="row"><button type="button" class="teks" id="tukar" data-act="tukar"></button><button type="button" class="teks kanan" data-act="tutupAkun">Batal</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="scenes.js"></script>
+<script src="data.js"></script>
+<script src="player.js"></script>
+<script src="akun.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

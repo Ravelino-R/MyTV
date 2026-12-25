@@ -1,5 +1,6 @@
 const $ = s => document.querySelector(s), isi = $('#isi');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Kunci penyimpanan memakai nama lama proyek. Jangan diganti: data pengguna yang sudah ada tersimpan di sana.
 const KUNCI = 'mytube-v1', K_KOM = 'mytube-komentar';
 
 /* ---------- Data ---------- */
@@ -170,7 +171,7 @@ function rute() {
   else if (r === 'kanal') { daftar(esc(arg), semua().filter(v => v.ch === arg), 'Kanal tidak ditemukan', 'Kanal ini belum punya video.'); j = arg; }
   else if (r === 'cari') { const q = arg.toLowerCase(); daftar(`Hasil untuk “${esc(arg)}”`, semua().filter(v => `${v.title} ${v.ch} ${v.cat} ${v.desc}`.toLowerCase().includes(q)), 'Tidak ada hasil', `Tidak ada video yang cocok dengan “${esc(arg)}”. Coba kata yang lebih pendek.`); $('#q').value = arg; j = arg; }
   else beranda();
-  document.title = j && j !== 'Beranda' ? `${j} | MyTube` : 'MyTube'; gambar(); scrollTo(0, 0);
+  document.title = j && j !== 'Beranda' ? `${j} | MyTV` : 'MyTV'; gambar(); scrollTo(0, 0);
 }
 function tema(x) { S.theme = x; document.documentElement.dataset.theme = x; const n = x === 'gelap' ? 'Mode terang' : 'Mode gelap', b = $('#tema'); b.title = n; b.setAttribute('aria-label', n); b.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${x === 'gelap' ? '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>' : '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke-linejoin="round"/>'}</svg>`; }
 
